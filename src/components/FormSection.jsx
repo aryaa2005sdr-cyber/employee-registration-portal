@@ -81,5 +81,26 @@ console.log("Final Data:", form);
 setForm(initialState);
 };
 
+
+return (
+  <form onSubmit={handleSubmit}>
+    <label>First Name</label>
+    <input name="firstName" value={form.firstName} onChange={handleChange} />
+    <p>{errors.firstName}</p>
+
+    <label>Last Name</label>
+    <input name="lastName" value={form.lastName} onChange={handleChange} />
+    <p>{errors.lastName}</p>
+
+    <label>Email</label>
+    <input name="email" value={form.email} onChange={handleChange} />
+    <p>{errors.email}</p>
+
+    <label>Mobile Number</label>
+    <input name="mobile" value={form.mobile} onChange={handleChange} />
+    <p>{errors.mobile}</p>
+</form>
+)
+
 export default FormSection;
 
