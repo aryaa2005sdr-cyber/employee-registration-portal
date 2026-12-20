@@ -52,4 +52,20 @@ const handleSkillChange = (e) => {
   setForm({ ...form, skills: updatedSkills });
 };
 
+const handleSubmit = (e) => {
+  e.preventDefault();
+
+  const validationErrors = validateForm(form);
+  setErrors(validationErrors);
+
+  if (Object.keys(validationErrors).length > 0) {
+    console.log("Validation failed");
+    return;
+  }
+
+  const payload = buildPayload(form);
+  setPayload(payload);
+}
+
 export default FormSection;
+
