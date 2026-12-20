@@ -36,4 +36,20 @@ const handleChange = (e) => {
   return null;
 }
 
+const handleSkillChange = (e) => {
+  const { value, checked } = e.target;
+
+  let updatedSkills;
+
+  if (checked) {
+    updatedSkills = [...form.skills, value];
+  } else {
+    updatedSkills = form.skills.filter((skill) => skill !== value);
+  }
+
+  console.log("Selected Skills:", updatedSkills);
+
+  setForm({ ...form, skills: updatedSkills });
+};
+
 export default FormSection;
