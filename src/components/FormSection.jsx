@@ -19,6 +19,20 @@ function FormSection({ employees, setEmployees, setPayload, editIndex, setEditIn
   const [form, setForm] = useState(initialState);
   const [errors, setErrors] = useState({});
 
+useEffect(() => {
+  if (editIndex !== null) {
+    setForm(employees[editIndex]);
+  }
+}, [editIndex, employees]);
+
+const handleChange = (e) => {
+  const { name, value } = e.target;
+
+  console.log(`${name}:`, value);
+
+  setForm({ ...form, [name]: value });
+};
+
   return null;
 }
 
