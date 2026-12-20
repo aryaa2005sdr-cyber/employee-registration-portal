@@ -99,6 +99,33 @@ return (
     <label>Mobile Number</label>
     <input name="mobile" value={form.mobile} onChange={handleChange} />
     <p>{errors.mobile}</p>
+
+    <label>Gender</label>
+<select name="gender" value={form.gender} onChange={handleChange}>
+  <option value="">Select Gender</option>
+  <option>Male</option>
+  <option>Female</option>
+  <option>Other</option>
+</select>
+<p>{errors.gender}</p>
+
+<label>Department</label>
+<select name="department" value={form.department} onChange={handleChange}>
+  <option value="">Select Department</option>
+  <option>Engineering</option>
+  <option>HR</option>
+  <option>Marketing</option>
+  <option>Finance</option>
+</select>
+<p>{errors.department}</p>
+
+<label>Joining Date</label>
+<input type="date" name="joiningDate" value={form.joiningDate} onChange={handleChange} />
+<p>{errors.joiningDate}</p>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" value={form.dob} onChange={handleChange} />
+<p>{errors.dob}</p>
 </form>
 )
 
