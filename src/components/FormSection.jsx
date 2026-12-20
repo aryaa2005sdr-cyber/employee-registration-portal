@@ -65,7 +65,21 @@ const handleSubmit = (e) => {
 
   const payload = buildPayload(form);
   setPayload(payload);
+if (editIndex !== null) {
+  const updated = [...employees];
+  updated[editIndex] = form;
+  setEmployees(updated);
+  setEditIndex(null);
+  console.log("Data updated successfully");
+} else {
+  setEmployees([...employees, form]);
+  console.log("Form submitted successfully");
 }
+
+console.log("Final Data:", form);
+
+setForm(initialState);
+};
 
 export default FormSection;
 
